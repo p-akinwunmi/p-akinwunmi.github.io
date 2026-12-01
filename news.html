@@ -1,71 +1,89 @@
-<!DOCTYPE html>
+<!DOCTYPE hthtml lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewp<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>News — Oluwapelumi Akinwunmi</title>
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", saved || preferred);
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <a href="index.html" class="brand">oluwapelumi.dev</a>
+    <a href="index.html" class="brand">Oluwapelumi Akinwunmi</a>
     <nav>
       <a href="index.html">Home</a>
-      <a href="projects.html">Projects (7)</a>
+      <a href="projects.html">Projects</a>
       <a href="news.html" class="active">News</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle theme"></button>
     </nav>
   </header>
 
   <main>
     <div class="section-head" style="margin-top: 0;">
-      <h2>All News &amp; Milestones</h2>
+      <h2>News &amp; Milestones</h2>
     </div>
     <ul class="news-feed">
       <li>
-        <span class="badge badge-indigo">2026-11 &middot; Code</span>
+        <span class="news-date">2026-11</span>
         <span>
+          <span class="news-tag">Code</span>
           Completed and verified <a href="https://github.com/p-akinwunmi/ring-flash-attention-jax">ring-flash-attention-jax</a>,
           implementing tiled online softmax and sequence-parallel KV rotation via <code>jax.lax.ppermute</code> across a 1D device mesh.
         </span>
       </li>
       <li>
-        <span class="badge badge-violet">2026-11 &middot; Code</span>
+        <span class="news-date">2026-11</span>
         <span>
+          <span class="news-tag">Code</span>
           Released <a href="https://github.com/p-akinwunmi/muon-shampoo-second-order-opt">muon-shampoo-second-order-opt</a>
           with quintic Newton-Schulz momentum orthogonalization and Kronecker-factored inverse fourth-root preconditioning in JAX.
         </span>
       </li>
       <li>
-        <span class="badge badge-sky">2026-11 &middot; Code</span>
+        <span class="news-date">2026-11</span>
         <span>
+          <span class="news-tag">Code</span>
           Released <a href="https://github.com/p-akinwunmi/w4a16-group-quant-kernel">w4a16-group-quant-kernel</a>
           featuring 8-nibble <code>uint32</code> bit-packing, AWQ outlier-channel scaling, and a <code>lax.scan</code> tiled fused dequant-GEMM kernel.
         </span>
       </li>
       <li>
-        <span class="badge badge-emerald">2026-11 &middot; Code</span>
+        <span class="news-date">2026-11</span>
         <span>
+          <span class="news-tag">Code</span>
           Built and verified <a href="https://github.com/p-akinwunmi/speculative-decoding-engine">speculative-decoding-engine</a>
           with exact rejection sampling, parent-pointer tree causal masks, and <em>O(1)</em> paged KV-cache rollback.
         </span>
       </li>
       <li>
-        <span class="badge badge-amber">2026-11 &middot; Role</span>
+        <span class="news-date">2026-11</span>
         <span>
+          <span class="news-tag">Role</span>
           Appointed Track Lead for Pure &amp; Foundational Mathematics (2026/2027 academic session) at Obafemi Awolowo
           University, launching structured research tracks in Number Theory and Group Theory.
         </span>
       </li>
       <li>
-        <span class="badge badge-rose">2026-11 &middot; Model</span>
+        <span class="news-date">2026-11</span>
         <span>
+          <span class="news-tag">Model</span>
           Built a 1.8M-record dilated causal TCN and non-crossing multi-quantile forecasting system in JAX with
           embargoed walk-forward evaluation.
         </span>
       </li>
       <li>
-        <span class="badge badge-sky">2026-11 &middot; Code</span>
+        <span class="news-date">2026-11</span>
         <span>
+          <span class="news-tag">Infra</span>
           Open-sourced <a href="https://github.com/p-akinwunmi/accelerated-llm-pipeline">accelerated-llm-pipeline</a>
           (BPE tokenization, JAX XLA, vLLM PagedAttention) and
           <a href="https://github.com/p-akinwunmi/numpy-vectorized-neural-net">numpy-vectorized-neural-net</a> on GitHub.
@@ -78,5 +96,22 @@
     <span>&copy; 2026 Oluwapelumi Akinwunmi</span>
     <a href="index.html">Back to Home &rarr;</a>
   </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("theme-toggle");
+      const root = document.documentElement;
+      function syncLabel() {
+        btn.textContent = root.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
+      }
+      syncLabel();
+      btn.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+        syncLabel();
+      });
+    })();
+  </script>
 </body>
 </html>

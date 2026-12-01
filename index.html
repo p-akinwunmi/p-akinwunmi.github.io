@@ -3,57 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oluwapelumi Akinwunmi — ML Systems &amp; Mathematics</title>
+  <title>Oluwapelumi Akinwunmi</title>
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", saved || preferred);
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <a href="index.html" class="brand">oluwapelumi.dev</a>
+    <a href="index.html" class="brand">Oluwapelumi Akinwunmi</a>
     <nav>
       <a href="index.html" class="active">Home</a>
-      <a href="projects.html">Projects (7)</a>
+      <a href="projects.html">Projects</a>
       <a href="news.html">News</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle theme"></button>
     </nav>
   </header>
 
   <main>
-    <!-- Profile Hero -->
     <section class="profile-hero">
-      <div class="avatar-ring">
-        <!-- To use a photo later, replace OA with: <img src="avatar.jpg" alt="Oluwapelumi Akinwunmi" /> -->
-        <div class="avatar-inner">OA</div>
+      <div class="avatar-frame">
+        <img
+          src="avatar.jpg"
+          alt="Oluwapelumi Akinwunmi"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <span class="avatar-fallback" style="display: none;">OA</span>
       </div>
       <div>
         <h1 class="hero-title">Oluwapelumi Akinwunmi</h1>
         <p class="hero-subtitle">
-          Machine Learning Systems Engineer &middot; Pure &amp; Applied Mathematics @ OAU
+          Machine Learning Systems Engineer &middot; Pure &amp; Applied Mathematics, Obafemi Awolowo University
         </p>
         <p class="hero-bio">
           I build mathematically verified, XLA-compilable numerical kernels and LLM inference primitives from first
-          principles in <span class="hl-indigo">Python &amp; JAX</span>—spanning
-          <span class="hl-sky">sequence-parallel attention</span>,
-          <span class="hl-amber">low-bit fused GEMM kernels</span>,
-          <span class="hl-emerald">speculative tree decoding</span>, and
-          second-order matrix optimizers. At Obafemi Awolowo University, I serve as Track Lead for
-          <strong>Pure &amp; Foundational Mathematics (2026/2027)</strong>.
+          principles in Python and JAX—focusing on sequence-parallel attention, low-bit fused GEMM kernels,
+          speculative tree decoding, and second-order matrix optimizers. At Obafemi Awolowo University (OAU), I serve
+          as Track Lead for <strong>Pure &amp; Foundational Mathematics (2026/2027)</strong>.
         </p>
-        <div class="social-pills">
-          <a href="https://github.com/p-akinwunmi" target="_blank" rel="noopener">GitHub (@p-akinwunmi)</a>
+        <div class="social-links">
+          <a href="https://github.com/p-akinwunmi" target="_blank" rel="noopener">GitHub</a>
+          <span>&middot;</span>
           <a href="https://www.linkedin.com/in/oluwapelumi-akinwunmi-a9a6a7234" target="_blank" rel="noopener">LinkedIn</a>
+          <span>&middot;</span>
           <a href="mailto:pelumiakinwunmi83@gmail.com">pelumiakinwunmi83@gmail.com</a>
         </div>
       </div>
     </section>
 
-    <!-- News Section -->
     <div class="section-head">
-      <h2>News &amp; Milestones</h2>
-      <a href="news.html">View all updates &rarr;</a>
+      <h2>News</h2>
+      <a href="news.html">All updates &rarr;</a>
     </div>
     <ul class="news-feed">
       <li>
-        <span class="badge badge-indigo">2026-11 &middot; Suite</span>
+        <span class="news-date">2026-11</span>
         <span>
+          <span class="news-tag">Code</span>
           Open-sourced a 4-repository JAX ML systems suite:
           <a href="https://github.com/p-akinwunmi/ring-flash-attention-jax">Ring FlashAttention</a>,
           <a href="https://github.com/p-akinwunmi/w4a16-group-quant-kernel">W4A16 Fused GEMM</a>,
@@ -62,22 +72,25 @@
         </span>
       </li>
       <li>
-        <span class="badge badge-emerald">2026-11 &middot; Role</span>
+        <span class="news-date">2026-11</span>
         <span>
-          Appointed <strong>Track Lead for Pure &amp; Foundational Mathematics</strong> (2026/2027 academic session)
-          at Obafemi Awolowo University, designing research roadmaps in Number Theory and Group Theory.
+          <span class="news-tag">Role</span>
+          Appointed Track Lead for Pure &amp; Foundational Mathematics (2026/2027 academic session) at Obafemi Awolowo
+          University, leading undergraduate research tracks in Number Theory and Group Theory.
         </span>
       </li>
       <li>
-        <span class="badge badge-rose">2026-11 &middot; Model</span>
+        <span class="news-date">2026-11</span>
         <span>
-          Engineered a 1.8M-record sequential anomaly and non-crossing multi-quantile forecasting pipeline in JAX using
-          a dilated causal TCN backbone and embargoed walk-forward evaluation.
+          <span class="news-tag">Model</span>
+          Built a 1.8M-record sequential anomaly and non-crossing multi-quantile forecasting pipeline in JAX using a
+          dilated causal TCN backbone and embargoed walk-forward evaluation.
         </span>
       </li>
       <li>
-        <span class="badge badge-sky">2026-11 &middot; Infra</span>
+        <span class="news-date">2026-11</span>
         <span>
+          <span class="news-tag">Infra</span>
           Released <a href="https://github.com/p-akinwunmi/accelerated-llm-pipeline">accelerated-llm-pipeline</a>
           (BPE tokenization, JAX XLA, vLLM PagedAttention) and
           <a href="https://github.com/p-akinwunmi/numpy-vectorized-neural-net">numpy-vectorized-neural-net</a>.
@@ -85,103 +98,111 @@
       </li>
     </ul>
 
-    <!-- Featured Projects Section -->
     <div class="section-head">
-      <h2>Featured ML Systems Projects</h2>
+      <h2>Selected Projects</h2>
       <a href="projects.html">All 7 projects &rarr;</a>
     </div>
-    <div class="project-grid">
-      <article class="project-card">
+    <div class="project-list">
+      <article class="project-item">
         <div class="project-top">
           <h3>Sequence-Parallel Ring FlashAttention</h3>
-          <a class="repo-btn" href="https://github.com/p-akinwunmi/ring-flash-attention-jax" target="_blank" rel="noopener">GitHub &nearr;</a>
+          <a class="repo-link" href="https://github.com/p-akinwunmi/ring-flash-attention-jax" target="_blank" rel="noopener">[GitHub]</a>
         </div>
-        <div class="tag-row">
-          <span class="badge badge-indigo">JAX shard_map</span>
-          <span class="badge badge-sky">lax.ppermute</span>
-          <span class="badge badge-emerald">&gt;1,000&times; Memory Savings @ 131k</span>
-        </div>
+        <p class="project-meta">JAX (<code>shard_map</code>, <code>lax.ppermute</code>) &middot; Online Softmax Tiling</p>
         <p>
           Combined tiled FlashAttention online softmax statistics (<em>m<sub>i</sub></em>, <em>l<sub>i</sub></em>, <em>O<sub>i</sub></em>)
-          with clockwise KV shard rotation across a 1D <code>"seq"</code> mesh, matching dense causal attention across
-          4 simulated XLA devices.
+          with clockwise KV shard rotation across a 1D <code>"seq"</code> mesh, verifying causal parity across 4
+          simulated XLA devices and &gt;1,000&times; memory savings at <em>N</em> = 131,072.
         </p>
       </article>
 
-      <article class="project-card top-sky">
+      <article class="project-item">
         <div class="project-top">
           <h3>W4A16 Group-Wise Quantization &amp; Tiled Fused Dequant-GEMM</h3>
-          <a class="repo-btn" href="https://github.com/p-akinwunmi/w4a16-group-quant-kernel" target="_blank" rel="noopener">GitHub &nearr;</a>
+          <a class="repo-link" href="https://github.com/p-akinwunmi/w4a16-group-quant-kernel" target="_blank" rel="noopener">[GitHub]</a>
         </div>
-        <div class="tag-row">
-          <span class="badge badge-sky">uint32 Bit-Packing</span>
-          <span class="badge badge-amber">AWQ Saliency</span>
-          <span class="badge badge-indigo">3.81&times; Compression</span>
-        </div>
+        <p class="project-meta">Bitwise <code>uint32</code> Packing &middot; AWQ Saliency Scaling &middot; Roofline Analysis</p>
         <p>
-          8-nibble <code>uint32</code> weight packing, AWQ per-channel outlier protection, and a <code>lax.scan</code>
-          tiled fused GEMM kernel accumulating in <code>float32</code> without materializing dense <code>[K, N]</code> weights.
+          Implemented lossless 8-nibble <code>uint32</code> weight packing, AWQ per-channel outlier protection, and a
+          <code>lax.scan</code> tiled fused GEMM kernel accumulating in <code>float32</code> without materializing dense
+          <code>[K, N]</code> weights (3.81&times; compression, ~3.8&times; higher arithmetic intensity at <em>M</em> = 1).
         </p>
       </article>
 
-      <article class="project-card top-emerald">
+      <article class="project-item">
         <div class="project-top">
           <h3>Speculative Decoding &amp; Tree-Attention Inference Engine</h3>
-          <a class="repo-btn" href="https://github.com/p-akinwunmi/speculative-decoding-engine" target="_blank" rel="noopener">GitHub &nearr;</a>
+          <a class="repo-link" href="https://github.com/p-akinwunmi/speculative-decoding-engine" target="_blank" rel="noopener">[GitHub]</a>
         </div>
-        <div class="tag-row">
-          <span class="badge badge-emerald">Rejection Sampling</span>
-          <span class="badge badge-violet">Tree Causal Mask</span>
-          <span class="badge badge-sky">100k Chi-Square Verified</span>
-        </div>
+        <p class="project-meta">JAX (<code>jit</code>, <code>vmap</code>, <code>lax.scan</code>) &middot; Paged KV Cache</p>
         <p>
-          Multi-step speculative verification with normalized residual fallback sampling, parent-pointer ancestor
-          closures for tree causal masks, and <em>O(1)</em> paged KV-cache compaction with trailing slot reclamation.
+          Multi-step speculative verification with normalized residual fallback sampling, transitive parent-pointer
+          ancestor closures for tree causal masks, and <em>O(1)</em> paged KV-cache compaction—verified via Pearson's
+          Chi-Square test across 100,000 trials.
         </p>
       </article>
 
-      <article class="project-card top-violet">
+      <article class="project-item">
         <div class="project-top">
           <h3>Muon &amp; Shampoo Second-Order Matrix Optimizers</h3>
-          <a class="repo-btn" href="https://github.com/p-akinwunmi/muon-shampoo-second-order-opt" target="_blank" rel="noopener">GitHub &nearr;</a>
+          <a class="repo-link" href="https://github.com/p-akinwunmi/muon-shampoo-second-order-opt" target="_blank" rel="noopener">[GitHub]</a>
         </div>
-        <div class="tag-row">
-          <span class="badge badge-violet">Newton-Schulz (5-Step)</span>
-          <span class="badge badge-rose">Kronecker Shampoo</span>
-          <span class="badge badge-indigo">&kappa; = 10<sup>4</sup> Benchmarked</span>
-        </div>
+        <p class="project-meta">JAX &middot; Numerical Linear Algebra &middot; Kronecker Preconditioning</p>
         <p>
-          Quintic Newton-Schulz orthogonalized momentum alongside Tikhonov-damped Kronecker-factored Shampoo
-          inverse fourth-root preconditioners (<code>(L + &epsilon;I)<sup>-1/4</sup> G (R + &epsilon;I)<sup>-1/4</sup></code>).
+          Implemented Muon Nesterov momentum orthogonalized via 5-step quintic Newton-Schulz iteration alongside
+          Tikhonov-damped Kronecker-factored Shampoo inverse fourth-root preconditioners on ill-conditioned matrix
+          quadratics (&kappa; = 10<sup>4</sup>).
         </p>
       </article>
     </div>
 
-    <!-- Academic Leadership & Coursework -->
     <div class="section-head">
-      <h2>Academic Leadership &amp; Mathematics</h2>
+      <h2>Academic Leadership &amp; Education</h2>
     </div>
-    <div class="role-card">
-      <h3>Track Lead — Pure &amp; Foundational Mathematics (2026/2027 Session)</h3>
-      <div class="role-meta">Obafemi Awolowo University (OAU), Ile-Ife &middot; Ongoing</div>
+    <div class="role-item">
+      <div class="role-top">
+        <h3>Track Lead, Pure &amp; Foundational Mathematics</h3>
+        <span class="role-date">2026 &ndash; 2027</span>
+      </div>
+      <div class="role-org">Obafemi Awolowo University (OAU), Ile-Ife, Nigeria</div>
       <p>
-        Leading undergraduate research groups and technical workshops across Number Theory, Group Theory, and discrete
-        structures—translating abstract algebraic and proof-based foundations into accessible student research tracks.
+        Designing the session roadmap, weekly technical workshops, and accessible undergraduate research tracks across
+        Number Theory, Group Theory, and discrete mathematical structures.
       </p>
     </div>
-    <div class="role-card" style="border-left-color: var(--amber);">
-      <h3>B.Sc. Pure &amp; Applied Mathematics (Fourth Year)</h3>
-      <div class="role-meta" style="color: var(--amber);">Obafemi Awolowo University (OAU) &middot; Expected 2027</div>
+    <div class="role-item">
+      <div class="role-top">
+        <h3>B.Sc. in Pure &amp; Applied Mathematics</h3>
+        <span class="role-date">Expected 2027</span>
+      </div>
+      <div class="role-org">Obafemi Awolowo University (OAU), Ile-Ife, Nigeria</div>
       <p>
-        Core mathematical training in Advanced Multivariable Calculus (Jacobians &amp; Implicit Functions), Tensor
-        Analysis, Linear Algebra, Ring Theory, Topology, Numerical Analysis, and Probability Theory.
+        Fourth-year coursework in Advanced Calculus (Multivariable &amp; Jacobians), Tensor Analysis, Linear Algebra,
+        Ring Theory, Topology, Numerical Analysis, and Probability Theory.
       </p>
     </div>
   </main>
 
   <footer>
     <span>&copy; 2026 Oluwapelumi Akinwunmi</span>
-    <span>Built with clean HTML &amp; CSS &middot; Hosted on GitHub Pages</span>
+    <span><a href="https://github.com/p-akinwunmi">github.com/p-akinwunmi</a></span>
   </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("theme-toggle");
+      const root = document.documentElement;
+      function syncLabel() {
+        btn.textContent = root.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
+      }
+      syncLabel();
+      btn.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+        syncLabel();
+      });
+    })();
+  </script>
 </body>
 </html>
