@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Oluwapelumi Akinwunmi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Oluwapelumi Akinwunmi</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="projects.html" class="active">Projects</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>ML Systems &amp; Numerical Kernels</h2>
+
+    <article class="project-entry">
+      <h3>
+        <a href="https://github.com/p-akinwunmi/speculative-decoding-engine" target="_blank" rel="noopener">
+          Speculative Decoding &amp; Tree-Attention Inference Engine (JAX)
+        </a>
+      </h3>
+      <p class="project-meta">Python &middot; JAX (<code>jit</code>, <code>vmap</code>, <code>lax.scan</code>) &middot; Paged KV Cache</p>
+      <p>
+        Implemented exact multi-step speculative verification with normalized residual fallback sampling
+        (<code>norm(max(0, p - q))</code>), parent-pointer ancestor closures for tree-structured causal masks,
+        and <em>O(1)</em> paged KV-cache compaction with trailing slot reclamation (<code>-1</code>). Verified
+        distributional parity via Pearson's Chi-Square test across 100,000 Monte Carlo trials (<em>p</em> &gt; 0.05).
+      </p>
+    </article>
+
+    <article class="project-entry">
+      <h3>
+        <a href="https://github.com/p-akinwunmi/w4a16-group-quant-kernel" target="_blank" rel="noopener">
+          W4A16 Group-Wise Quantization &amp; Tiled Fused Dequant-GEMM
+        </a>
+      </h3>
+      <p class="project-meta">Python &middot; JAX &middot; Bitwise Packing (<code>uint32</code>) &middot; AWQ &middot; Roofline Analysis</p>
+      <p>
+        Built 8-nibble <code>uint32</code> weight packing (<code>[K // 8, N]</code>), per-group asymmetric scales/zeros
+        (<em>g</em> = 128), Activation-Aware Weight Quantization (AWQ) per-channel outlier scaling, and a
+        <code>lax.scan</code> tiled fused GEMM kernel accumulating in <code>float32</code> without materializing dense
+        <code>[K, N]</code> weights—achieving 3.81&times; compression and ~3.8&times; higher arithmetic intensity at <em>M</em> = 1.
+      </p>
+    </article>
+
+    <article class="project-entry">
+      <h3>
+        <a href="https://github.com/p-akinwunmi/muon-shampoo-second-order-opt" target="_blank" rel="noopener">
+          Muon &amp; Shampoo Second-Order Matrix Optimizers
+        </a>
+      </h3>
+      <p class="project-meta">Python &middot; JAX &middot; Numerical Linear Algebra &middot; Kronecker Preconditioning</p>
+      <p>
+        Implemented Muon Nesterov momentum orthogonalized via 5-step quintic Newton-Schulz iteration
+        (<code>||U<sup>T</sup>U - I||<sub>F</sub></code> verified on rectangular layers) alongside Kronecker-factored
+        Shampoo using Tikhonov-damped symmetric eigendecomposition for inverse fourth-root preconditioners
+        (<code>(L + &epsilon;I)<sup>-1/4</sup> G (R + &epsilon;I)<sup>-1/4</sup></code>) on ill-conditioned objectives (&kappa; = 10<sup>4</sup>).
+      </p>
+    </article>
+
+    <article class="project-entry">
+      <h3>
+        <a href="https://github.com/p-akinwunmi/ring-flash-attention-jax" target="_blank" rel="noopener">
+          Sequence-Parallel Ring FlashAttention
+        </a>
+      </h3>
+      <p class="project-meta">Python &middot; JAX (<code>shard_map</code>, <code>lax.ppermute</code>) &middot; Online Softmax Tiling</p>
+      <p>
+        Combined tiled FlashAttention online softmax statistics (<em>m<sub>i</sub></em>, <em>l<sub>i</sub></em>, <em>O<sub>i</sub></em>)
+        with ring-topology KV shard rotation across a 1D <code>"seq"</code> device mesh via <code>jax.lax.ppermute</code>.
+        Verified numerical parity against dense causal attention across 4 simulated XLA devices while cutting
+        peak attention activation memory by &gt;1,000&times; at <em>N</em> = 131,072.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    &copy; 2026 Oluwapelumi Akinwunmi &middot; <a href="index.html">Back to Home</a>
+  </footer>
+</body>
+</html>

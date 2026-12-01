@@ -3,222 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oluwapelumi Akinwunmi | Machine Learning Engineer</title>
-  <style>
-    :root {
-      --bg: #0b0f19;
-      --surface: #111827;
-      --border: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1.25rem;
-    }
-    .container { max-width: 920px; margin: 0 auto; }
-    header {
-      padding: 2.5rem 0 2rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.9rem;
-    }
-    h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; }
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.1rem;
-      margin-top: 0.5rem;
-      max-width: 720px;
-    }
-    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
-    .links a {
-      text-decoration: none;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .links a:hover { border-color: var(--accent); color: var(--accent); }
-    section { padding: 2.25rem 0; border-bottom: 1px solid var(--border); }
-    section:last-of-type { border-bottom: none; }
-    h2 { font-size: 1.35rem; margin-bottom: 1.25rem; color: var(--text); }
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-    }
-    .card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
-    .projects-list { display: flex; flex-direction: column; gap: 1rem; }
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.35rem;
-      transition: border-color 0.2s;
-    }
-    .project-card:hover { border-color: var(--accent); }
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-    .project-header a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.1rem;
-    }
-    .project-header a:hover { text-decoration: underline; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
-    .tag {
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 0.15rem 0.6rem;
-      border-radius: 6px;
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding-top: 2rem;
-    }
-  </style>
+  <title>Oluwapelumi Akinwunmi — Machine Learning Systems &amp; Mathematics</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">Available Immediately &bull; Lagos, Nigeria</span>
-      <h1>Oluwapelumi Akinwunmi</h1>
-      <p class="subtitle">
-        Machine Learning Engineer &amp; Applied Mathematician (B.Sc. Mathematics, Obafemi Awolowo University).
-        Focused on first-principles numerical computing, XLA-accelerated LLM inference internals, convex optimization, and leakage-free sequential modeling.
+  <header>
+    <h1>Oluwapelumi Akinwunmi</h1>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="subtitle">
+      Machine Learning Systems Engineer &middot; Pure &amp; Applied Mathematics @ Obafemi Awolowo University (OAU)
+    </p>
+
+    <p>
+      I build mathematically verified, XLA-compilable numerical kernels and inference primitives from first principles
+      in Python and JAX—focusing on memory-bandwidth optimization, low-bit quantization, second-order matrix
+      preconditioning, and sequence-parallel attention.
+    </p>
+
+    <div class="links-row">
+      <a href="https://github.com/p-akinwunmi" target="_blank" rel="noopener">GitHub (@p-akinwunmi)</a>
+      <a href="https://www.linkedin.com/in/oluwapelumi-akinwunmi-a9a6a7234" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:pelumiakinwunmi83@gmail.com">pelumiakinwunmi83@gmail.com</a>
+    </div>
+
+    <h2>Updates</h2>
+    <ul class="news-list">
+      <li>
+        <span class="news-date">2026-11</span>
+        <span>
+          Released a 4-repository JAX ML systems suite covering speculative tree decoding, W4A16 fused dequant-GEMM,
+          Muon/Shampoo second-order optimization, and Ring FlashAttention. See <a href="projects.html">Projects</a>.
+        </span>
+      </li>
+      <li>
+        <span class="news-date">2026-11</span>
+        <span>
+          Appointed Track Lead for Pure &amp; Foundational Mathematics (2026/2027 session) at Obafemi Awolowo University.
+        </span>
+      </li>
+    </ul>
+
+    <h2>Highlighted Systems Work</h2>
+
+    <article class="project-entry">
+      <h3>
+        <a href="https://github.com/p-akinwunmi/ring-flash-attention-jax" target="_blank" rel="noopener">
+          Sequence-Parallel Ring FlashAttention (JAX)
+        </a>
+      </h3>
+      <p class="project-meta">JAX (<code>shard_map</code>, <code>lax.ppermute</code>) &middot; Online Softmax Tiling</p>
+      <p>
+        Combines tiled FlashAttention online softmax statistics with clockwise KV shard rotation across a 1D
+        <code>"seq"</code> mesh, cutting peak attention activation memory by &gt;1,000&times; at <em>N</em> = 131,072.
       </p>
-      <div class="links">
-        <a href="https://github.com/p-akinwunmi" target="_blank" rel="noopener">GitHub (@p-akinwunmi)</a>
-        <a href="https://www.linkedin.com/in/oluwapelumi-akinwunmi-a9a6a7234/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:p.akinwumi@25.gmail.com">p.akinwumi@25.gmail.com</a>
-      </div>
-    </header>
+    </article>
 
-    <section>
-      <h2>Core Engineering Stack</h2>
-      <div class="stack-grid">
-        <div class="card">
-          <h3>Numerical &amp; Scientific Computing</h3>
-          <p>Python, NumPy, SciPy, JAX (<code>jax.jit</code>, <code>jax.vmap</code>, XLA compilation), vectorized linear algebra, and spectral decompositions.</p>
-        </div>
-        <div class="card">
-          <h3>LLM Internals &amp; Serving</h3>
-          <p>vLLM (PagedAttention), Hugging Face Tokenizers &amp; Transformers, PyTorch, RoPE, Grouped-Query Attention, and static KV-caching.</p>
-        </div>
-        <div class="card">
-          <h3>Classical ML &amp; Validation</h3>
-          <p>scikit-learn custom estimators, probabilistic density modeling, probability calibration, and strict walk-forward cross-validation.</p>
-        </div>
-      </div>
-    </section>
+    <article class="project-entry">
+      <h3>
+        <a href="https://github.com/p-akinwunmi/w4a16-group-quant-kernel" target="_blank" rel="noopener">
+          W4A16 Group-Wise Quantization &amp; Tiled Fused Dequant-GEMM
+        </a>
+      </h3>
+      <p class="project-meta">Bitwise <code>uint32</code> Packing &middot; AWQ Saliency Scaling &middot; Roofline Analysis</p>
+      <p>
+        8-nibble <code>uint32</code> packing, AWQ per-channel outlier protection, and a <code>lax.scan</code> fused
+        dequantize-GEMM kernel achieving 3.81&times; compression and ~3.8&times; higher decode arithmetic intensity at <em>M</em> = 1.
+      </p>
+    </article>
 
-    <section>
-      <h2>Featured Engineering Projects</h2>
-      <div class="projects-list">
-        <article class="project-card">
-          <div class="project-header">
-            <a href="https://github.com/p-akinwunmi/transformer-attention-jax" target="_blank" rel="noopener">transformer-attention-jax</a>
-            <span class="tag">LLM Internals</span>
-          </div>
-          <p>Pure-JAX implementation of modern decoder internals featuring Rotary Position Embeddings (RoPE), Grouped-Query Attention (GQA), RMSNorm, SwiGLU, and static-shape KV-caching compiled with XLA.</p>
-          <div class="tags">
-            <span class="tag">JAX</span><span class="tag">XLA</span><span class="tag">GQA</span><span class="tag">RoPE</span><span class="tag">KV-Cache</span>
-          </div>
-        </article>
+    <p><a href="projects.html">View all 4 ML systems repositories &rarr;</a></p>
+  </main>
 
-        <article class="project-card">
-          <div class="project-header">
-            <a href="https://github.com/p-akinwunmi/accelerated-llm-pipeline" target="_blank" rel="noopener">accelerated-llm-pipeline</a>
-            <span class="tag">Inference &amp; Tokenization</span>
-          </div>
-          <p>End-to-end LLM preprocessing and serving benchmark combining Rust-backed BPE subword tokenization, JIT-compiled JAX tensor blocks, and vLLM PagedAttention inference.</p>
-          <div class="tags">
-            <span class="tag">vLLM</span><span class="tag">Hugging Face Tokenizers</span><span class="tag">JAX</span><span class="tag">PyTorch</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-header">
-            <a href="https://github.com/p-akinwunmi/scipy-convex-optimizers" target="_blank" rel="noopener">scipy-convex-optimizers</a>
-            <span class="tag">Numerical Optimization</span>
-          </div>
-          <p>Scientific computing library implementing BFGS quasi-Newton, Polak-Ribiere+ nonlinear conjugate gradient, FISTA proximal gradient descent, and Halko-Martinsson-Tropp Randomized SVD.</p>
-          <div class="tags">
-            <span class="tag">SciPy</span><span class="tag">NumPy</span><span class="tag">BFGS</span><span class="tag">Randomized SVD</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-header">
-            <a href="https://github.com/p-akinwunmi/probabilistic-anomaly-pipeline" target="_blank" rel="noopener">probabilistic-anomaly-pipeline</a>
-            <span class="tag">Sequential Modeling</span>
-          </div>
-          <p>Leakage-free sequential anomaly detection pipeline pairing custom scikit-learn causal spectral transformers with vectorized JAX Gaussian Mixture density estimation and walk-forward validation.</p>
-          <div class="tags">
-            <span class="tag">scikit-learn</span><span class="tag">JAX vmap</span><span class="tag">SciPy</span><span class="tag">Walk-Forward CV</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-header">
-            <a href="https://github.com/p-akinwunmi/numpy-vectorized-neural-net" target="_blank" rel="noopener">numpy-vectorized-neural-net</a>
-            <span class="tag">Deep Learning from Scratch</span>
-          </div>
-          <p>Modular deep neural network engine built purely with NumPy and SciPy—implementing He initialization, numerically stable Softmax, categorical cross-entropy, and vectorized backpropagation.</p>
-          <div class="tags">
-            <span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">Vectorization</span><span class="tag">Backpropagation</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section>
-      <h2>Education &amp; Mathematical Foundation</h2>
-      <div class="card">
-        <h3>B.Sc. Mathematics &mdash; Obafemi Awolowo University, Ile-Ife</h3>
-        <p>Applied Mathematics focus covering Linear Algebra, Multivariable Calculus, Numerical Analysis, Optimization Theory, Differential Equations, and Mathematical Modeling.</p>
-      </div>
-    </section>
-
-    <footer>
-      &copy; 2026 Oluwapelumi Akinwunmi &bull; Built with clean HTML/CSS &amp; hosted on GitHub Pages
-    </footer>
-  </div>
+  <footer>
+    &copy; 2026 Oluwapelumi Akinwunmi &middot; Hosted on GitHub Pages
+  </footer>
 </body>
 </html>
