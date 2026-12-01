@@ -8,130 +8,150 @@
 </head>
 <body>
   <header>
-    <h1><a href="index.html">Oluwapelumi Akinwunmi</a></h1>
+    <a href="index.html" class="brand">oluwapelumi.dev</a>
     <nav>
       <a href="index.html">Home</a>
-      <a href="projects.html" class="active">Projects</a>
+      <a href="projects.html" class="active">Projects (7)</a>
       <a href="news.html">News</a>
     </nav>
   </header>
 
   <main>
-    <h2>ML Systems &amp; Inference Kernels</h2>
+    <div class="section-head" style="margin-top: 0;">
+      <h2>ML Systems &amp; Inference Kernels</h2>
+    </div>
+    <div class="project-grid">
+      <article class="project-card">
+        <div class="project-top">
+          <h3>1. Sequence-Parallel Ring FlashAttention</h3>
+          <a class="repo-btn" href="https://github.com/p-akinwunmi/ring-flash-attention-jax" target="_blank" rel="noopener">GitHub &nearr;</a>
+        </div>
+        <div class="tag-row">
+          <span class="badge badge-indigo">JAX shard_map</span>
+          <span class="badge badge-sky">lax.ppermute</span>
+          <span class="badge badge-emerald">Online Softmax Tiling</span>
+        </div>
+        <p>
+          Combined tiled FlashAttention online softmax statistics (<em>m<sub>i</sub></em>, <em>l<sub>i</sub></em>, <em>O<sub>i</sub></em>)
+          with clockwise KV shard rotation across a 1D <code>"seq"</code> device mesh via <code>jax.lax.ppermute</code>.
+          Verified causal parity across 4 simulated XLA devices while cutting peak attention activation memory by
+          &gt;1,000&times; at <em>N</em> = 131,072.
+        </p>
+      </article>
 
-    <article class="project-item">
-      <div class="project-header">
-        <h3>Sequence-Parallel Ring FlashAttention</h3>
-        <span class="project-links">
-          <a href="https://github.com/p-akinwunmi/ring-flash-attention-jax" target="_blank" rel="noopener">[GitHub]</a>
-        </span>
-      </div>
-      <p class="project-tags">JAX (<code>shard_map</code>, <code>lax.ppermute</code>) &middot; Online Softmax Tiling &middot; Distributed Systems</p>
-      <p>
-        Combined tiled FlashAttention online softmax statistics (<em>m<sub>i</sub></em>, <em>l<sub>i</sub></em>, <em>O<sub>i</sub></em>)
-        with clockwise KV shard rotation across a 1D <code>"seq"</code> device mesh via <code>jax.lax.ppermute</code>.
-        Verified causal parity across 4 simulated XLA devices while cutting peak attention activation memory by
-        &gt;1,000&times; at <em>N</em> = 131,072.
-      </p>
-    </article>
+      <article class="project-card top-sky">
+        <div class="project-top">
+          <h3>2. W4A16 Group-Wise Quantization &amp; Tiled Fused Dequant-GEMM</h3>
+          <a class="repo-btn" href="https://github.com/p-akinwunmi/w4a16-group-quant-kernel" target="_blank" rel="noopener">GitHub &nearr;</a>
+        </div>
+        <div class="tag-row">
+          <span class="badge badge-sky">uint32 Bit-Packing</span>
+          <span class="badge badge-amber">AWQ Saliency</span>
+          <span class="badge badge-indigo">Roofline Modeling</span>
+        </div>
+        <p>
+          Implemented lossless 8-nibble <code>uint32</code> weight packing (<code>[K // 8, N]</code>), per-group asymmetric
+          scales/zeros (<em>g</em> = 128), AWQ outlier-channel scaling, and a <code>lax.scan</code> tiled fused GEMM kernel
+          accumulating in <code>float32</code> without materializing dense <code>[K, N]</code> weights—achieving 3.81&times;
+          compression and ~3.8&times; higher arithmetic intensity at <em>M</em> = 1.
+        </p>
+      </article>
 
-    <article class="project-item">
-      <div class="project-header">
-        <h3>W4A16 Group-Wise Quantization &amp; Tiled Fused Dequant-GEMM</h3>
-        <span class="project-links">
-          <a href="https://github.com/p-akinwunmi/w4a16-group-quant-kernel" target="_blank" rel="noopener">[GitHub]</a>
-        </span>
-      </div>
-      <p class="project-tags">JAX &middot; Bitwise Packing (<code>uint32</code>) &middot; AWQ Saliency Scaling &middot; Roofline Modeling</p>
-      <p>
-        Implemented lossless 8-nibble <code>uint32</code> weight packing (<code>[K // 8, N]</code>), per-group asymmetric
-        scales/zeros (<em>g</em> = 128), AWQ outlier-channel scaling, and a <code>lax.scan</code> tiled fused GEMM kernel
-        accumulating in <code>float32</code> without materializing dense <code>[K, N]</code> weights—achieving 3.81&times;
-        compression and ~3.8&times; higher arithmetic intensity at <em>M</em> = 1.
-      </p>
-    </article>
+      <article class="project-card top-emerald">
+        <div class="project-top">
+          <h3>3. Speculative Decoding &amp; Tree-Attention Inference Engine</h3>
+          <a class="repo-btn" href="https://github.com/p-akinwunmi/speculative-decoding-engine" target="_blank" rel="noopener">GitHub &nearr;</a>
+        </div>
+        <div class="tag-row">
+          <span class="badge badge-emerald">Rejection Sampling</span>
+          <span class="badge badge-violet">Tree Causal Mask</span>
+          <span class="badge badge-sky">Paged KV Cache</span>
+        </div>
+        <p>
+          Implemented multi-step speculative verification with normalized residual fallback sampling
+          (<code>norm(max(0, p - q))</code>), transitive parent-pointer ancestor closures for tree causal masks, and
+          <em>O(1)</em> paged KV-cache compaction with trailing slot reclamation (<code>-1</code>). Verified exact
+          distributional parity via Pearson's Chi-Square test across 100,000 trials (<em>p</em> &gt; 0.05).
+        </p>
+      </article>
 
-    <article class="project-item">
-      <div class="project-header">
-        <h3>Speculative Decoding &amp; Tree-Attention Inference Engine</h3>
-        <span class="project-links">
-          <a href="https://github.com/p-akinwunmi/speculative-decoding-engine" target="_blank" rel="noopener">[GitHub]</a>
-        </span>
-      </div>
-      <p class="project-tags">JAX (<code>jit</code>, <code>vmap</code>, <code>lax.scan</code>) &middot; Paged KV Cache &middot; Monte Carlo Verification</p>
-      <p>
-        Implemented multi-step speculative verification with normalized residual fallback sampling
-        (<code>norm(max(0, p - q))</code>), transitive parent-pointer ancestor closures for tree causal masks, and
-        <em>O(1)</em> paged KV-cache compaction with trailing slot reclamation (<code>-1</code>). Verified exact
-        distributional parity via Pearson's Chi-Square test across 100,000 trials (<em>p</em> &gt; 0.05).
-      </p>
-    </article>
+      <article class="project-card top-violet">
+        <div class="project-top">
+          <h3>4. Muon &amp; Shampoo Second-Order Matrix Optimizers</h3>
+          <a class="repo-btn" href="https://github.com/p-akinwunmi/muon-shampoo-second-order-opt" target="_blank" rel="noopener">GitHub &nearr;</a>
+        </div>
+        <div class="tag-row">
+          <span class="badge badge-violet">Newton-Schulz</span>
+          <span class="badge badge-rose">Kronecker Shampoo</span>
+          <span class="badge badge-indigo">Numerical Linear Algebra</span>
+        </div>
+        <p>
+          Implemented Muon Nesterov momentum orthogonalized via 5-step quintic Newton-Schulz iteration alongside
+          Kronecker-factored Shampoo using Tikhonov-damped symmetric eigendecomposition for inverse fourth-root
+          preconditioners (<code>(L + &epsilon;I)<sup>-1/4</sup> G (R + &epsilon;I)<sup>-1/4</sup></code>) on
+          ill-conditioned matrix quadratics (&kappa; = 10<sup>4</sup>).
+        </p>
+      </article>
 
-    <article class="project-item">
-      <div class="project-header">
-        <h3>Muon &amp; Shampoo Second-Order Matrix Optimizers</h3>
-        <span class="project-links">
-          <a href="https://github.com/p-akinwunmi/muon-shampoo-second-order-opt" target="_blank" rel="noopener">[GitHub]</a>
-        </span>
-      </div>
-      <p class="project-tags">JAX &middot; Numerical Linear Algebra &middot; Kronecker Preconditioning</p>
-      <p>
-        Implemented Muon Nesterov momentum orthogonalized via 5-step quintic Newton-Schulz iteration alongside
-        Kronecker-factored Shampoo using Tikhonov-damped symmetric eigendecomposition for inverse fourth-root
-        preconditioners (<code>(L + &epsilon;I)<sup>-1/4</sup> G (R + &epsilon;I)<sup>-1/4</sup></code>) on
-        ill-conditioned matrix quadratics (&kappa; = 10<sup>4</sup>).
-      </p>
-    </article>
+      <article class="project-card top-amber">
+        <div class="project-top">
+          <h3>5. Accelerated LLM Tokenization &amp; PagedAttention Pipeline</h3>
+          <a class="repo-btn" href="https://github.com/p-akinwunmi/accelerated-llm-pipeline" target="_blank" rel="noopener">GitHub &nearr;</a>
+        </div>
+        <div class="tag-row">
+          <span class="badge badge-amber">HF Tokenizers</span>
+          <span class="badge badge-indigo">JAX XLA</span>
+          <span class="badge badge-emerald">vLLM PagedAttention</span>
+        </div>
+        <p>
+          Built an end-to-end LLM preprocessing and serving pipeline combining subword BPE tokenization, XLA-compiled
+          JAX tensor transformations, and block-level PagedAttention memory management for high-throughput inference.
+        </p>
+      </article>
+    </div>
 
-    <article class="project-item">
-      <div class="project-header">
-        <h3>Accelerated LLM Tokenization &amp; PagedAttention Pipeline</h3>
-        <span class="project-links">
-          <a href="https://github.com/p-akinwunmi/accelerated-llm-pipeline" target="_blank" rel="noopener">[GitHub]</a>
-        </span>
-      </div>
-      <p class="project-tags">Python &middot; Hugging Face Tokenizers &middot; JAX XLA &middot; vLLM PagedAttention</p>
-      <p>
-        Built an end-to-end LLM preprocessing and serving pipeline combining subword BPE tokenization, XLA-compiled
-        JAX tensor transformations, and block-level PagedAttention memory management for high-throughput inference.
-      </p>
-    </article>
+    <div class="section-head">
+      <h2>Statistical Modeling &amp; Foundational Implementations</h2>
+    </div>
+    <div class="project-grid">
+      <article class="project-card top-rose">
+        <div class="project-top">
+          <h3>6. Sequential Anomaly &amp; Multi-Quantile Forecasting Pipeline</h3>
+          <a class="repo-btn" href="https://github.com/p-akinwunmi" target="_blank" rel="noopener">Profile &nearr;</a>
+        </div>
+        <div class="tag-row">
+          <span class="badge badge-rose">Dilated Causal TCN</span>
+          <span class="badge badge-violet">Quantile Calibration</span>
+          <span class="badge badge-sky">1.8M Records</span>
+        </div>
+        <p>
+          Engineered a leakage-free forecasting pipeline over 1.8M sequential records using walk-forward expanding windows
+          with a 24-step embargo, a dilated causal TCN backbone (<em>d</em> = 1, 2, 4, 8), monotonic <code>softplus</code>
+          non-crossing quantile heads, and Huber-smoothed pinball loss with gradient norm clipping.
+        </p>
+      </article>
 
-    <h2>Statistical Modeling &amp; Foundational Implementations</h2>
-
-    <article class="project-item">
-      <div class="project-header">
-        <h3>Sequential Anomaly &amp; Multi-Quantile Forecasting Pipeline</h3>
-        <span class="project-links">
-          <a href="https://github.com/p-akinwunmi" target="_blank" rel="noopener">[Architecture]</a>
-        </span>
-      </div>
-      <p class="project-tags">JAX &middot; Optax &middot; Dilated Causal TCN &middot; Probabilistic Calibration</p>
-      <p>
-        Engineered a leakage-free forecasting pipeline over 1.8M sequential records using walk-forward expanding windows
-        with a 24-step embargo, a dilated causal TCN backbone (<em>d</em> = 1, 2, 4, 8), monotonic <code>softplus</code>
-        non-crossing quantile heads, and Huber-smoothed pinball loss with gradient norm clipping.
-      </p>
-    </article>
-
-    <article class="project-item">
-      <div class="project-header">
-        <h3>Vectorized Neural Network &amp; Autodiff Engine from Scratch</h3>
-        <span class="project-links">
-          <a href="https://github.com/p-akinwunmi/numpy-vectorized-neural-net" target="_blank" rel="noopener">[GitHub]</a>
-        </span>
-      </div>
-      <p class="project-tags">Python &middot; NumPy &middot; Matrix Calculus</p>
-      <p>
-        Implemented a fully vectorized multi-layer neural network training framework in pure NumPy—deriving and
-        verifying exact analytical forward and backward matrix Jacobians, activations, and optimizers without
-        external autograd libraries.
-      </p>
-    </article>
+      <article class="project-card top-emerald">
+        <div class="project-top">
+          <h3>7. Vectorized Neural Network &amp; Autodiff Engine from Scratch</h3>
+          <a class="repo-btn" href="https://github.com/p-akinwunmi/numpy-vectorized-neural-net" target="_blank" rel="noopener">GitHub &nearr;</a>
+        </div>
+        <div class="tag-row">
+          <span class="badge badge-emerald">Pure NumPy</span>
+          <span class="badge badge-amber">Matrix Calculus</span>
+        </div>
+        <p>
+          Implemented a fully vectorized multi-layer neural network training framework in pure NumPy—deriving and
+          verifying exact analytical forward and backward matrix Jacobians, activations, and optimizers without
+          external autograd libraries.
+        </p>
+      </article>
+    </div>
   </main>
 
   <footer>
-    &copy; 2026 Oluwapelumi Akinwunmi &middot; <a href="index.html">Home</a>
+    <span>&copy; 2026 Oluwapelumi Akinwunmi</span>
+    <a href="index.html">Back to Home &rarr;</a>
   </footer>
 </body>
 </html>

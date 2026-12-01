@@ -3,85 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oluwapelumi Akinwunmi — Machine Learning Systems &amp; Mathematics</title>
+  <title>Oluwapelumi Akinwunmi — ML Systems &amp; Mathematics</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <h1>Oluwapelumi Akinwunmi</h1>
+    <a href="index.html" class="brand">oluwapelumi.dev</a>
     <nav>
       <a href="index.html" class="active">Home</a>
-      <a href="projects.html">Projects</a>
+      <a href="projects.html">Projects (7)</a>
+      <a href="news.html">News</a>
     </nav>
   </header>
 
   <main>
-    <p class="subtitle">
-      Machine Learning Systems Engineer &middot; Pure &amp; Applied Mathematics @ Obafemi Awolowo University (OAU)
-    </p>
+    <!-- Profile Hero -->
+    <section class="profile-hero">
+      <div class="avatar-ring">
+        <!-- To use a photo later, replace OA with: <img src="avatar.jpg" alt="Oluwapelumi Akinwunmi" /> -->
+        <div class="avatar-inner">OA</div>
+      </div>
+      <div>
+        <h1 class="hero-title">Oluwapelumi Akinwunmi</h1>
+        <p class="hero-subtitle">
+          Machine Learning Systems Engineer &middot; Pure &amp; Applied Mathematics @ OAU
+        </p>
+        <p class="hero-bio">
+          I build mathematically verified, XLA-compilable numerical kernels and LLM inference primitives from first
+          principles in <span class="hl-indigo">Python &amp; JAX</span>—spanning
+          <span class="hl-sky">sequence-parallel attention</span>,
+          <span class="hl-amber">low-bit fused GEMM kernels</span>,
+          <span class="hl-emerald">speculative tree decoding</span>, and
+          second-order matrix optimizers. At Obafemi Awolowo University, I serve as Track Lead for
+          <strong>Pure &amp; Foundational Mathematics (2026/2027)</strong>.
+        </p>
+        <div class="social-pills">
+          <a href="https://github.com/p-akinwunmi" target="_blank" rel="noopener">GitHub (@p-akinwunmi)</a>
+          <a href="https://www.linkedin.com/in/oluwapelumi-akinwunmi-a9a6a7234" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:pelumiakinwunmi83@gmail.com">pelumiakinwunmi83@gmail.com</a>
+        </div>
+      </div>
+    </section>
 
-    <p>
-      I build mathematically verified, XLA-compilable numerical kernels and inference primitives from first principles
-      in Python and JAX—focusing on memory-bandwidth optimization, low-bit quantization, second-order matrix
-      preconditioning, and sequence-parallel attention.
-    </p>
-
-    <div class="links-row">
-      <a href="https://github.com/p-akinwunmi" target="_blank" rel="noopener">GitHub (@p-akinwunmi)</a>
-      <a href="https://www.linkedin.com/in/oluwapelumi-akinwunmi-a9a6a7234" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:pelumiakinwunmi83@gmail.com">pelumiakinwunmi83@gmail.com</a>
+    <!-- News Section -->
+    <div class="section-head">
+      <h2>News &amp; Milestones</h2>
+      <a href="news.html">View all updates &rarr;</a>
     </div>
-
-    <h2>Updates</h2>
-    <ul class="news-list">
+    <ul class="news-feed">
       <li>
-        <span class="news-date">2026-11</span>
+        <span class="badge badge-indigo">2026-11 &middot; Suite</span>
         <span>
-          Released a 4-repository JAX ML systems suite covering speculative tree decoding, W4A16 fused dequant-GEMM,
-          Muon/Shampoo second-order optimization, and Ring FlashAttention. See <a href="projects.html">Projects</a>.
+          Open-sourced a 4-repository JAX ML systems suite:
+          <a href="https://github.com/p-akinwunmi/ring-flash-attention-jax">Ring FlashAttention</a>,
+          <a href="https://github.com/p-akinwunmi/w4a16-group-quant-kernel">W4A16 Fused GEMM</a>,
+          <a href="https://github.com/p-akinwunmi/speculative-decoding-engine">Speculative Tree Decoding</a>, and
+          <a href="https://github.com/p-akinwunmi/muon-shampoo-second-order-opt">Muon/Shampoo Optimizers</a>.
         </span>
       </li>
       <li>
-        <span class="news-date">2026-11</span>
+        <span class="badge badge-emerald">2026-11 &middot; Role</span>
         <span>
-          Appointed Track Lead for Pure &amp; Foundational Mathematics (2026/2027 session) at Obafemi Awolowo University.
+          Appointed <strong>Track Lead for Pure &amp; Foundational Mathematics</strong> (2026/2027 academic session)
+          at Obafemi Awolowo University, designing research roadmaps in Number Theory and Group Theory.
+        </span>
+      </li>
+      <li>
+        <span class="badge badge-rose">2026-11 &middot; Model</span>
+        <span>
+          Engineered a 1.8M-record sequential anomaly and non-crossing multi-quantile forecasting pipeline in JAX using
+          a dilated causal TCN backbone and embargoed walk-forward evaluation.
+        </span>
+      </li>
+      <li>
+        <span class="badge badge-sky">2026-11 &middot; Infra</span>
+        <span>
+          Released <a href="https://github.com/p-akinwunmi/accelerated-llm-pipeline">accelerated-llm-pipeline</a>
+          (BPE tokenization, JAX XLA, vLLM PagedAttention) and
+          <a href="https://github.com/p-akinwunmi/numpy-vectorized-neural-net">numpy-vectorized-neural-net</a>.
         </span>
       </li>
     </ul>
 
-    <h2>Highlighted Systems Work</h2>
+    <!-- Featured Projects Section -->
+    <div class="section-head">
+      <h2>Featured ML Systems Projects</h2>
+      <a href="projects.html">All 7 projects &rarr;</a>
+    </div>
+    <div class="project-grid">
+      <article class="project-card">
+        <div class="project-top">
+          <h3>Sequence-Parallel Ring FlashAttention</h3>
+          <a class="repo-btn" href="https://github.com/p-akinwunmi/ring-flash-attention-jax" target="_blank" rel="noopener">GitHub &nearr;</a>
+        </div>
+        <div class="tag-row">
+          <span class="badge badge-indigo">JAX shard_map</span>
+          <span class="badge badge-sky">lax.ppermute</span>
+          <span class="badge badge-emerald">&gt;1,000&times; Memory Savings @ 131k</span>
+        </div>
+        <p>
+          Combined tiled FlashAttention online softmax statistics (<em>m<sub>i</sub></em>, <em>l<sub>i</sub></em>, <em>O<sub>i</sub></em>)
+          with clockwise KV shard rotation across a 1D <code>"seq"</code> mesh, matching dense causal attention across
+          4 simulated XLA devices.
+        </p>
+      </article>
 
-    <article class="project-entry">
-      <h3>
-        <a href="https://github.com/p-akinwunmi/ring-flash-attention-jax" target="_blank" rel="noopener">
-          Sequence-Parallel Ring FlashAttention (JAX)
-        </a>
-      </h3>
-      <p class="project-meta">JAX (<code>shard_map</code>, <code>lax.ppermute</code>) &middot; Online Softmax Tiling</p>
+      <article class="project-card top-sky">
+        <div class="project-top">
+          <h3>W4A16 Group-Wise Quantization &amp; Tiled Fused Dequant-GEMM</h3>
+          <a class="repo-btn" href="https://github.com/p-akinwunmi/w4a16-group-quant-kernel" target="_blank" rel="noopener">GitHub &nearr;</a>
+        </div>
+        <div class="tag-row">
+          <span class="badge badge-sky">uint32 Bit-Packing</span>
+          <span class="badge badge-amber">AWQ Saliency</span>
+          <span class="badge badge-indigo">3.81&times; Compression</span>
+        </div>
+        <p>
+          8-nibble <code>uint32</code> weight packing, AWQ per-channel outlier protection, and a <code>lax.scan</code>
+          tiled fused GEMM kernel accumulating in <code>float32</code> without materializing dense <code>[K, N]</code> weights.
+        </p>
+      </article>
+
+      <article class="project-card top-emerald">
+        <div class="project-top">
+          <h3>Speculative Decoding &amp; Tree-Attention Inference Engine</h3>
+          <a class="repo-btn" href="https://github.com/p-akinwunmi/speculative-decoding-engine" target="_blank" rel="noopener">GitHub &nearr;</a>
+        </div>
+        <div class="tag-row">
+          <span class="badge badge-emerald">Rejection Sampling</span>
+          <span class="badge badge-violet">Tree Causal Mask</span>
+          <span class="badge badge-sky">100k Chi-Square Verified</span>
+        </div>
+        <p>
+          Multi-step speculative verification with normalized residual fallback sampling, parent-pointer ancestor
+          closures for tree causal masks, and <em>O(1)</em> paged KV-cache compaction with trailing slot reclamation.
+        </p>
+      </article>
+
+      <article class="project-card top-violet">
+        <div class="project-top">
+          <h3>Muon &amp; Shampoo Second-Order Matrix Optimizers</h3>
+          <a class="repo-btn" href="https://github.com/p-akinwunmi/muon-shampoo-second-order-opt" target="_blank" rel="noopener">GitHub &nearr;</a>
+        </div>
+        <div class="tag-row">
+          <span class="badge badge-violet">Newton-Schulz (5-Step)</span>
+          <span class="badge badge-rose">Kronecker Shampoo</span>
+          <span class="badge badge-indigo">&kappa; = 10<sup>4</sup> Benchmarked</span>
+        </div>
+        <p>
+          Quintic Newton-Schulz orthogonalized momentum alongside Tikhonov-damped Kronecker-factored Shampoo
+          inverse fourth-root preconditioners (<code>(L + &epsilon;I)<sup>-1/4</sup> G (R + &epsilon;I)<sup>-1/4</sup></code>).
+        </p>
+      </article>
+    </div>
+
+    <!-- Academic Leadership & Coursework -->
+    <div class="section-head">
+      <h2>Academic Leadership &amp; Mathematics</h2>
+    </div>
+    <div class="role-card">
+      <h3>Track Lead — Pure &amp; Foundational Mathematics (2026/2027 Session)</h3>
+      <div class="role-meta">Obafemi Awolowo University (OAU), Ile-Ife &middot; Ongoing</div>
       <p>
-        Combines tiled FlashAttention online softmax statistics with clockwise KV shard rotation across a 1D
-        <code>"seq"</code> mesh, cutting peak attention activation memory by &gt;1,000&times; at <em>N</em> = 131,072.
+        Leading undergraduate research groups and technical workshops across Number Theory, Group Theory, and discrete
+        structures—translating abstract algebraic and proof-based foundations into accessible student research tracks.
       </p>
-    </article>
-
-    <article class="project-entry">
-      <h3>
-        <a href="https://github.com/p-akinwunmi/w4a16-group-quant-kernel" target="_blank" rel="noopener">
-          W4A16 Group-Wise Quantization &amp; Tiled Fused Dequant-GEMM
-        </a>
-      </h3>
-      <p class="project-meta">Bitwise <code>uint32</code> Packing &middot; AWQ Saliency Scaling &middot; Roofline Analysis</p>
+    </div>
+    <div class="role-card" style="border-left-color: var(--amber);">
+      <h3>B.Sc. Pure &amp; Applied Mathematics (Fourth Year)</h3>
+      <div class="role-meta" style="color: var(--amber);">Obafemi Awolowo University (OAU) &middot; Expected 2027</div>
       <p>
-        8-nibble <code>uint32</code> packing, AWQ per-channel outlier protection, and a <code>lax.scan</code> fused
-        dequantize-GEMM kernel achieving 3.81&times; compression and ~3.8&times; higher decode arithmetic intensity at <em>M</em> = 1.
+        Core mathematical training in Advanced Multivariable Calculus (Jacobians &amp; Implicit Functions), Tensor
+        Analysis, Linear Algebra, Ring Theory, Topology, Numerical Analysis, and Probability Theory.
       </p>
-    </article>
-
-    <p><a href="projects.html">View all 4 ML systems repositories &rarr;</a></p>
+    </div>
   </main>
 
   <footer>
-    &copy; 2026 Oluwapelumi Akinwunmi &middot; Hosted on GitHub Pages
+    <span>&copy; 2026 Oluwapelumi Akinwunmi</span>
+    <span>Built with clean HTML &amp; CSS &middot; Hosted on GitHub Pages</span>
   </footer>
 </body>
 </html>
